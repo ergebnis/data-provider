@@ -35,15 +35,15 @@ final class FloatProviderTest extends AbstractProviderTestCase
     public function testArbitraryReturnsGeneratorThatProvidesFloatValues(): void
     {
         $specifications = [
+            'float-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (float $value): bool {
+                return 1.0 < $value;
+            }),
             'float-less-than-minus-one' => Test\Util\Specification\Closure::create(static function (float $value): bool {
                 return -1.0 > $value;
             }),
             'float-minus-one' => Test\Util\Specification\Identical::create(-1.0),
-            'float-zero' => Test\Util\Specification\Identical::create(0.0),
             'float-plus-one' => Test\Util\Specification\Identical::create(1.0),
-            'float-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (float $value): bool {
-                return 1.0 < $value;
-            }),
+            'float-zero' => Test\Util\Specification\Identical::create(0.0),
         ];
 
         $provider = FloatProvider::arbitrary();
@@ -103,10 +103,10 @@ final class FloatProviderTest extends AbstractProviderTestCase
     public function testGreaterThanZeroReturnsGeneratorThatProvidesFloatGreaterThanZero(): void
     {
         $specifications = [
-            'float-plus-one' => Test\Util\Specification\Identical::create(1.0),
             'float-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (float $value): bool {
                 return 1.0 < $value;
             }),
+            'float-plus-one' => Test\Util\Specification\Identical::create(1.0),
         ];
 
         $provider = FloatProvider::greaterThanZero();

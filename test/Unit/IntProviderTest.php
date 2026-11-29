@@ -35,15 +35,15 @@ final class IntProviderTest extends AbstractProviderTestCase
     public function testArbitraryReturnsGeneratorThatProvidesIntValues(): void
     {
         $specifications = [
+            'int-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (int $value): bool {
+                return 1 < $value;
+            }),
             'int-less-than-minus-one' => Test\Util\Specification\Closure::create(static function (int $value): bool {
                 return -1 > $value;
             }),
             'int-minus-one' => Test\Util\Specification\Identical::create(-1),
-            'int-zero' => Test\Util\Specification\Identical::create(0),
             'int-plus-one' => Test\Util\Specification\Identical::create(1),
-            'int-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (int $value): bool {
-                return 1 < $value;
-            }),
+            'int-zero' => Test\Util\Specification\Identical::create(0),
         ];
 
         $provider = IntProvider::arbitrary();
@@ -103,10 +103,10 @@ final class IntProviderTest extends AbstractProviderTestCase
     public function testGreaterThanZeroReturnsGeneratorThatProvidesIntGreaterThanZero(): void
     {
         $specifications = [
-            'int-plus-one' => Test\Util\Specification\Identical::create(1),
             'int-greater-than-plus-one' => Test\Util\Specification\Closure::create(static function (int $value): bool {
                 return 1 < $value;
             }),
+            'int-plus-one' => Test\Util\Specification\Identical::create(1),
         ];
 
         $provider = IntProvider::greaterThanZero();

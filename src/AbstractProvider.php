@@ -68,8 +68,10 @@ abstract class AbstractProvider
      *
      * @return \Generator<string, array{0: T}>
      */
-    final protected static function provideDataForValuesWhere(array $values, \Closure $test): \Generator
-    {
+    final protected static function provideDataForValuesWhere(
+        array $values,
+        \Closure $test
+    ): \Generator {
         if ([] === $values) {
             throw Exception\EmptyValues::create();
         }
